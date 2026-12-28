@@ -1,0 +1,43 @@
+{
+  "name": "Carteira",
+  "description": "Resumo de faturas, saldos e investimentos no hover",
+  "icon": "E8C7",
+  "kind": "draw",
+  "run": ["python", "wallet.py"],
+  "files": ["wallet.py"],
+  "offers": {
+    "settings": true,
+    "shortcuts": false,
+    "scroll": false,
+    "show": true,
+    "position": true,
+    "lock": true,
+    "hover": true,
+    "click": true,
+    "network": true
+  },
+  "settings": [
+    {
+      "kind": "toggle",
+      "key": "ShowInvestments",
+      "name": "Mostrar investimentos",
+      "default": 1,
+      "glyph": "E9D9"
+    },
+    {
+      "kind": "toggle",
+      "key": "ShowInvestmentDetails",
+      "name": "Mostrar cada investimento",
+      "default": 1,
+      "glyph": "E8FD"
+    }
+  ],
+  "widgets": [
+    {
+      "key": "wallet",
+      "name": "Carteira",
+      "glyph": "E8C7",
+      "card": "wallet"
+    }
+  ]
+}

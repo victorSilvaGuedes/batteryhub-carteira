@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.log
+.DS_Store
+Thumbs.db
+batteryhub-addon/config.local.json
+batteryhub-addon/cache.json
+batteryhub-addon/settings.ini

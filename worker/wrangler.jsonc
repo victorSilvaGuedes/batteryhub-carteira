@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "faturas-widget-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-26",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "ITEM_NUBANK": "",
+    "ITEM_PICPAY": "",
+    "ITEM_MERCADO_PAGO": "",
+    "ITEM_BRADESCARD": "",
+    "TIMEZONE": "America/Sao_Paulo"
+  }
+}
