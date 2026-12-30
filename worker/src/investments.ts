@@ -21,6 +21,8 @@ export interface InvestmentFetchResult {
   bank: BankConfig;
   investments: PluggyInvestment[];
   syncStatus?: string | null;
+  executionStatus?: string | null;
+  syncError?: string | null;
   lastUpdatedAt?: string | null;
   nextAutoSyncAt?: string | null;
   error?: string;
@@ -40,6 +42,8 @@ export interface InvestmentItem {
   dueDate: string | null;
   sharePct: number;
   syncStatus?: string | null;
+  executionStatus?: string | null;
+  syncError?: string | null;
   lastUpdatedAt?: string | null;
   nextAutoSyncAt?: string | null;
 }
@@ -132,6 +136,8 @@ export function aggregateInvestments(
         rateLabel: formatRateLabel(inv),
         dueDate: inv.dueDate ? String(inv.dueDate).slice(0, 10) : null,
         syncStatus: res.syncStatus ?? null,
+        executionStatus: res.executionStatus ?? null,
+        syncError: res.syncError ?? null,
         lastUpdatedAt: res.lastUpdatedAt ?? null,
         nextAutoSyncAt: res.nextAutoSyncAt ?? null,
       });

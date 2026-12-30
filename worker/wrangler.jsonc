@@ -15,5 +15,10 @@
     "ITEM_MERCADO_PAGO": "",
     "ITEM_BRADESCARD": "",
     "TIMEZONE": "America/Sao_Paulo"
+  },
+  "triggers": {
+    "crons": [
+      "0 12 * * *"
+    ]
   }
 }

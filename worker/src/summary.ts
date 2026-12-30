@@ -59,6 +59,8 @@ export interface CardSummary {
   status: DueStatus;
   error: string | null;
   syncStatus?: string | null;
+  executionStatus?: string | null;
+  syncError?: string | null;
   lastUpdatedAt?: string | null;
   nextAutoSyncAt?: string | null;
 }
@@ -84,6 +86,8 @@ export interface BankFetchResult {
   billsByAccountId: Record<string, PluggyBill[]>;
   transactionsByAccountId?: Record<string, PluggyTransaction[]>;
   syncStatus?: string | null;
+  executionStatus?: string | null;
+  syncError?: string | null;
   lastUpdatedAt?: string | null;
   nextAutoSyncAt?: string | null;
   error?: string;
@@ -215,6 +219,8 @@ export function aggregateSummary(
         status: "error",
         error,
         syncStatus: res.syncStatus ?? null,
+        executionStatus: res.executionStatus ?? null,
+        syncError: res.syncError ?? null,
         lastUpdatedAt: res.lastUpdatedAt ?? null,
         nextAutoSyncAt: res.nextAutoSyncAt ?? null,
       });
@@ -251,6 +257,8 @@ export function aggregateSummary(
         status: "ok",
         error: null,
         syncStatus: res.syncStatus ?? null,
+        executionStatus: res.executionStatus ?? null,
+        syncError: res.syncError ?? null,
         lastUpdatedAt: res.lastUpdatedAt ?? null,
         nextAutoSyncAt: res.nextAutoSyncAt ?? null,
       });
@@ -353,6 +361,8 @@ export function aggregateSummary(
         status: classifyDueStatus(daysUntilDue, billAmount),
         error: null,
         syncStatus: res.syncStatus ?? null,
+        executionStatus: res.executionStatus ?? null,
+        syncError: res.syncError ?? null,
         lastUpdatedAt: res.lastUpdatedAt ?? null,
         nextAutoSyncAt: res.nextAutoSyncAt ?? null,
       });

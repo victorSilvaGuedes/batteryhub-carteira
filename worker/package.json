@@ -6,7 +6,7 @@
   "scripts": {
     "types": "wrangler types",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/summary.test.ts src/investments.test.ts",
+    "test": "node --test src/summary.test.ts src/investments.test.ts src/webhook.test.ts",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },
