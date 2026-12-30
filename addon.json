@@ -1,10 +1,10 @@
 {
   "name": "Carteira",
-  "description": "Resumo de faturas, saldos e investimentos no hover",
+  "description": "Credit card bills, balances, and investments on hover",
   "icon": "E8C7",
   "kind": "draw",
   "run": ["python", "wallet.py"],
-  "files": ["wallet.py"],
+  "files": ["wallet.py", "lang/pt-BR.txt"],
   "offers": {
     "settings": true,
     "shortcuts": false,
@@ -20,14 +20,14 @@
     {
       "kind": "toggle",
       "key": "ShowInvestments",
-      "name": "Mostrar investimentos",
+      "name": "Show investments",
       "default": 1,
       "glyph": "E9D9"
     },
     {
       "kind": "toggle",
       "key": "ShowInvestmentDetails",
-      "name": "Mostrar cada investimento",
+      "name": "Show each investment",
       "default": 1,
       "glyph": "E8FD"
     }
@@ -35,7 +35,7 @@
   "widgets": [
     {
       "key": "wallet",
-      "name": "Carteira",
+      "name": "Wallet",
       "glyph": "E8C7",
       "card": "wallet"
     }

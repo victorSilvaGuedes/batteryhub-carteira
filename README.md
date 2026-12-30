@@ -3,7 +3,8 @@
 A Windows taskbar add-on for [BatteryHub (Wireless Device Battery Monitor)](https://github.com/ferloom/Wireless-Device-Battery-Monitor) that shows your checking balances, credit card bills, due dates, limit usage bars, and investments on hover — powered by a self-hosted Cloudflare Worker and [Pluggy](https://www.pluggy.ai/) (Brazilian Open Finance).
 
 This repository contains the **full source code** of:
-- `batteryhub-addon/` — The Python add-on (`addon.json` + `wallet.py`)
+- `addon.json` / `wallet.py` — The Python add-on (at the repository root for direct BatteryHub installation and update notifications)
+- `lang/pt-BR.txt` — Portuguese (Brazil) localization for the add-on UI strings
 - `worker/` — The self-hosted Cloudflare Worker backend (TypeScript)
 
 > **Note for users outside Brazil:** Pluggy is a Brazilian Open Finance aggregator. To use this in other regions, you can adapt `worker/src/index.ts` to another aggregator such as Plaid, SimpleFIN, GoCardless, TrueLayer, Salt Edge, or Belvo.
@@ -18,8 +19,8 @@ This repository contains the **full source code** of:
   - A 2×2 grid of up to 4 banks/cards with balance, open bill, due date, total used, limit percentage bar, and available limit
   - Optional investments section with total invested, profit (`+R$ ...`), yield percentage, and individual assets (up to 6 rows + overflow count)
 - Exposes two native toggles inside BatteryHub's add-on settings:
-  - **Mostrar investimentos** (`ShowInvestments`) — show/hide the investments section
-  - **Mostrar cada investimento** (`ShowInvestmentDetails`) — show/hide individual asset rows
+  - **Show investments** (`ShowInvestments`) — show/hide the investments section
+  - **Show each investment** (`ShowInvestmentDetails`) — show/hide individual asset rows
 - Refreshes data every **15 minutes** and caches the last response locally so the card renders instantly.
 
 ---
@@ -50,9 +51,9 @@ This repository contains the **full source code** of:
 
 This add-on handles sensitive banking data, so all connections are strictly self-hosted and minimal:
 
-- **BatteryHub add-on (`batteryhub-addon/wallet.py`)**:
+- **BatteryHub add-on (`wallet.py`)**:
   - Connects **only** to the `worker_url` you configure in `config.local.json`.
-  - Makes read-only `GET /summary` and `GET /investments` requests authenticated via the `X-Widget-Token` header.
+  - Makes read-only `GET /summary` and `GET /investments` requests authenticated via the `X-Widget-Token` header (never sent in the URL query string).
   - No third-party servers, telemetry, analytics, or tracking.
   - The optional action/menu item opens `open_url` (defaults to `https://passport.pluggy.ai/insights`) in your default browser.
 - **Cloudflare Worker (`worker/src/index.ts`)**:
@@ -62,8 +63,8 @@ This add-on handles sensitive banking data, so all connections are strictly self
 - **Local storage (`%LOCALAPPDATA%\BatteryHub-Carteira\`)**:
   - `config.local.json` — your Worker URL and token
   - `cache.json` — last fetched summary/investments JSON for instant startup
-  - `settings.ini` — toggle states from BatteryHub settings
-  *(Stored outside BatteryHub's `Addons\carteira\` folder so re-importing the add-on never wipes your config or cache.)*
+  - `settings.ini` — toggle states from BatteryHub settings (a copy is also written to the add-on's own folder so BatteryHub always displays the current switch states)
+  *(Config and cache are stored outside BatteryHub's add-on folder so updating/re-importing never wipes them.)*
 
 ---
 
@@ -89,11 +90,17 @@ npx wrangler deploy
 
 Create `%LOCALAPPDATA%\BatteryHub-Carteira\config.local.json` with the Worker URL returned by `wrangler deploy` and the same `WIDGET_TOKEN`.
 
-### 3. Import into BatteryHub
+### 3. Install into BatteryHub
 
-1. Open BatteryHub → **Add-ons** → **From a file...**
-2. Select `batteryhub-addon\addon.json`.
-3. Confirm the prompt (**Yes**).
+1. Open BatteryHub → **Add-ons** → **Unofficial**.
+2. Paste the repository URL: `https://github.com/victorSilvaGuedes/batteryhub-carteira`
+3. Confirm the prompt (**Yes**). BatteryHub will automatically notify you when a new version is pushed.
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
 
 ---
 

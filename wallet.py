@@ -4,7 +4,6 @@ import os
 import sys
 import threading
 import time
-import urllib.parse
 import urllib.request
 import webbrowser
 from datetime import datetime
@@ -22,6 +21,7 @@ CONFIG_PATHS = [
 CACHE_PATH = os.path.join(PERSISTENT_DIR, "cache.json")
 LEGACY_CACHE_PATH = os.path.join(BASE_DIR, "cache.json")
 SETTINGS_PATH = os.path.join(PERSISTENT_DIR, "settings.ini")
+LOCAL_SETTINGS_PATH = os.path.join(BASE_DIR, "settings.ini")
 DEFAULT_SETTINGS = {
     "ShowInvestments": "1",
     "ShowInvestmentDetails": "1",
@@ -84,7 +84,7 @@ def load_cache():
 
 def load_settings():
     cfg = dict(DEFAULT_SETTINGS)
-    for path in (SETTINGS_PATH, os.path.join(BASE_DIR, "settings.ini")):
+    for path in (SETTINGS_PATH, LOCAL_SETTINGS_PATH):
         if not os.path.exists(path):
             continue
         try:
@@ -101,13 +101,14 @@ def load_settings():
 
 
 def save_settings(cfg):
-    try:
-        os.makedirs(os.path.dirname(SETTINGS_PATH), exist_ok=True)
-        with open(SETTINGS_PATH, "w", encoding="utf-8") as f:
-            for k, v in cfg.items():
-                f.write(f"{k}={v}\n")
-    except Exception as exc:
-        print(f"settings write error: {exc}", file=sys.stderr, flush=True)
+    content = "".join(f"{k}={v}\n" for k, v in cfg.items())
+    for path in (SETTINGS_PATH, LOCAL_SETTINGS_PATH):
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
+        except Exception as exc:
+            print(f"settings write error ({path}): {exc}", file=sys.stderr, flush=True)
 
 
 def save_cache(summary, investments):
@@ -146,10 +147,9 @@ def poll_loop():
 
         base = cfg["worker_url"].rstrip("/")
         token = cfg["widget_token"]
-        q = urllib.parse.urlencode({"token": token})
         try:
-            summary = fetch_json(f"{base}/summary?{q}", token)
-            investments = fetch_json(f"{base}/investments?{q}", token)
+            summary = fetch_json(f"{base}/summary", token)
+            investments = fetch_json(f"{base}/investments", token)
             with state_lock:
                 state["summary"] = summary
                 state["investments"] = investments
@@ -787,9 +787,8 @@ def run_preview(out_dir):
     if cfg:
         base = cfg["worker_url"].rstrip("/")
         token = cfg["widget_token"]
-        q = urllib.parse.urlencode({"token": token})
-        summary = fetch_json(f"{base}/summary?{q}", token)
-        investments = fetch_json(f"{base}/investments?{q}", token)
+        summary = fetch_json(f"{base}/summary", token)
+        investments = fetch_json(f"{base}/investments", token)
     else:
         load_cache()
         summary = state["summary"]
@@ -811,6 +810,8 @@ def main():
 
     with state_lock:
         state["settings"] = load_settings()
+        if not os.path.exists(LOCAL_SETTINGS_PATH):
+            save_settings(state["settings"])
 
     # Emit reading for BatteryHub card widget so views 2 (hover card) and 3/4 (icon) are requested
     emit({"readings": [{"widget": "wallet", "text": "", "label": "", "click": "open"}]})

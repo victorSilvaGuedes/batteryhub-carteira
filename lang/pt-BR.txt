@@ -1,0 +1,8 @@
+# Português (Brasil) (pt-BR)
+@code = pt-BR
+@name = Português (Brasil)
+
+Credit card bills, balances, and investments on hover = Resumo de faturas, saldos e investimentos no hover
+Show investments = Mostrar investimentos
+Show each investment = Mostrar cada investimento
+Wallet = Carteira
